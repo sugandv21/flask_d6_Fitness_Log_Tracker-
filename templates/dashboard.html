@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Dashboard</h2>
+  {% if last %}
+    <p class="text-muted">Last workout you logged: <strong>{{ last }}</strong></p>
+  {% endif %}
+
+  <div class="card">
+    <div class="card-body">
+      <h5 class="card-title">Log a Workout</h5>
+      <form method="POST" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="mb-3">
+          {{ form.workout_type.label(class="form-label") }}
+          {{ form.workout_type(class="form-control") }}
+        </div>
+        <div class="mb-3">
+          {{ form.duration.label(class="form-label") }}
+          {{ form.duration(class="form-control") }}
+        </div>
+        {{ form.submit(class="btn btn-primary") }}
+      </form>
+    </div>
+  </div>
+
+  <a href="{{ url_for('history') }}" class="btn btn-link mt-3">View History</a>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Workout History</h2>
+  {% if workouts %}
+    <ul class="list-group">
+      {% for w in workouts %}
+        <li class="list-group-item d-flex justify-content-between">
+          <span>{{ w.workout_type }}</span>
+          <span class="text-muted">{{ w.duration }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="text-muted">No workouts yet. Log your first one on the Dashboard.</p>
+  {% endif %}
+{% endblock %}
